@@ -149,7 +149,7 @@ await runBars({
         GRID_USD * unit,
         minBig(state.weightRoom(SYM) - usd(RESERVE_USD), state.cash - usd(CASH_KEEP_USD + RESERVE_USD)),
       );
-      if (cap >= usd(10n)) return sendBuy('grid', cap);
+      if (cap >= (GRID_USD * unit) / 2n) return sendBuy('grid', cap);
     }
     if (pacerQty === 0n && i >= nextPacerBar && i < EXIT_BAR && filledTrades < PACER_UNTIL_TRADES) {
       const cap = minBig(PACER_USD * unit, minBig(state.weightRoom(SYM), state.cash - usd(CASH_KEEP_USD)));

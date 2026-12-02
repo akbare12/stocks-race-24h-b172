@@ -6,4 +6,6 @@ Deterministic SPYX sleeve with a small separate pacer leg. The sleeve enters
 early, adds on a fixed grid cadence, and exits on take-profit, stop-loss, or
 the scheduled exit bar. The pacer flips a small position on its own cadence
 until the filled-trade target is reached, with cash and weight room reserved
-for it so the two legs never starve each other.
+for it so the two legs never starve each other. Grid adds are skipped when
+the remaining weight room would only fund a stub tranche, keeping fees from
+eating the sleeve's edge.
